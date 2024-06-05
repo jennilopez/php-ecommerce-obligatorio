@@ -1,35 +1,65 @@
-# Simple eComme
+# Simple eCommerce
 
-It is a simple PHP & MySQL application that I made as a college project. Hope you like it & learn something from it!
+Este repo aloja una aplicación a modo de DEMO para el obligatorio de la materia ** Implementación de Soluciones Cloud **. Es una aplicación desarrollada con fines educativos y no está pensada para ambientes productivos. 
 
+El despliegue se debe hacer sobre la cloud de `Amazon Web Services` usando los servicios:
+
+* Amazon EC2
+* Amazon RDS
 ---
 
-### Features
-* Back-end functionality to manage categories, products and orders.
-* [Twitter Bootstrap v3](http://getbootstrap.com) based with [Flaty theme](http://s.jgog.in/10JhWN9) installed.
-* Carousel on homepage.
-* Search functionality for store.
-* Access control with login functionality.
-* Profile page for every user where they can change passwords, review their orders.
-* Cart system using PHP Sessions.
-* To create a administration user just append __admin__ to the username.
+### Requisitos para el despliegue
 
----
+* AMI Amazon Linux 2 
+* MySQL 5.7.x
+* PHP 5.4.x
 
-### Installation
+### Setup de PHP 5.4
 
-1. Download the script and move to desired location on the server.
-2. Configure the database connection in the `config.php` file.
-3. Make sure the `img/uploads` folder is *writable*.
-4. Import the SQL dump from the `dump.sql` file.
-5. And you are ready to go! Hit URL to `/admin` and start adding products.
+Se debe usar una AMI con Amazon Linux 2, puesto que se necesita instalar los repositorios de `EPEL` y `REMI` y estos no están soportados por `Amazon Linux 2023`.
 
----
+Instalación de PHP 5.4
 
-### Credits
+```bash
+$ sudo amazon-linux-extras enable epel
+$ sudo yum install epel-release
+$ sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+$ sudo yum-config-manager --enable remi-php54
+$ sudo yum install php php-cli php-common php-mbstring php-xml php-mysql php-fpm
+```
 
-* Prof. Rupali Kale
-* Kunal Khona
-* My family and friends
 
-### MIT Licensed
+
+### Setup de la aplicación
+
+Instalación de Apache2 y Git
+
+```bash
+$ sudo yum install httpd git
+$ sudo systemctl enable httpd
+$ sudo systemctl start httpd
+```
+
+Instalación de la app
+
+```bash
+$ git clone https://github.com/ORT-FI-7417-SolucionesCloud/php-ecommerce-obligatorio.git
+$ cp -r php-ecommerce-obligatorio/* /var/www/html/
+```
+
+Configuración de la base de datos.
+
+Teniendo un servicio de base de datos desplegado, como por ejemplo, RDS con el Engine `MySQL 5.7.x` se debe configurar los parámetros de conexión en el `/var/www/html/config.php` 
+
+```php
+<?php
+	ini_set('display_errors',1);
+	error_reporting(-1);
+	define('DB_HOST', 'db_host');
+    define('DB_USER', 'db_user');
+    define('DB_PASSWORD', 'db_password');
+    define('DB_DATABASE', 'database_name');
+?>% 
+```
+
+
