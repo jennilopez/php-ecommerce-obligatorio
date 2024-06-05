@@ -31,7 +31,7 @@ CREATE TABLE `tbl_category` (
   `cat_description` varchar(200) NOT NULL DEFAULT '',
   PRIMARY KEY (`cat_id`),
   KEY `cat_name` (`cat_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8;
 
 
 
@@ -53,7 +53,7 @@ CREATE TABLE `tbl_order` (
   PRIMARY KEY (`od_id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `user_order` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8;
 
 
 
@@ -70,7 +70,7 @@ CREATE TABLE `tbl_order_item` (
   KEY `pd_id` (`pd_id`),
   CONSTRAINT `tbl_order_item_ibfk_1` FOREIGN KEY (`od_id`) REFERENCES `tbl_order` (`od_id`),
   CONSTRAINT `tbl_order_item_ibfk_2` FOREIGN KEY (`pd_id`) REFERENCES `tbl_product` (`pd_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 
 # Dump of table tbl_product
@@ -90,7 +90,7 @@ CREATE TABLE `tbl_product` (
   KEY `cat_id` (`cat_id`),
   KEY `pd_name` (`pd_name`),
   CONSTRAINT `tbl_product_ibfk_1` FOREIGN KEY (`cat_id`) REFERENCES `tbl_category` (`cat_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8;
 
 
 # Dump of table tbl_user
@@ -108,7 +108,7 @@ CREATE TABLE `tbl_user` (
   `user_is_admin` tinyint(1) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `user_name` (`user_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8;
 
 
 
