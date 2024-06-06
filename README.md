@@ -47,9 +47,6 @@ $ git clone https://github.com/ORT-FI-7417-SolucionesCloud/php-ecommerce-obligat
 $ cp -r php-ecommerce-obligatorio/* /var/www/html/
 ```
 
-
-```
-
 ### Setup de la Base de Datos
 
 Configuración de la base de datos.
